@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <title>You're invited to Cairn</title>
 <style>
@@ -24,13 +22,13 @@
 <body>
 <main>
 <span class="mark">cairn.</span>
-<img class="hero" src="invite-cairn.jpg" alt="Five stones stacked into a cairn on a golden hillside" width="1280" height="800">
+<img class="hero" src="invite-cairn.jpg" alt="A walker on a frosty hillside beside a stone cairn" width="1280" height="800">
 <h1 id="headline">You've been invited to Cairn</h1>
 <p class="lede">Always keeping you on track.</p>
 
 <section class="step" id="step1">
   <h2>Step 1 · Get Cairn</h2>
-  <p id="store"><a class="button" id="store-link" href="https://apps.apple.com/gb/app/id6828788737">Get Cairn on the App Store</a></p>
+  <p id="store"><a class="button" id="store-link" href="https://apps.apple.com/gb/app/id6828788737?ct=site-invite">Get Cairn on the App Store</a></p>
   <p id="testing" hidden>Cairn isn't on the App Store yet. <span id="ask">Ask the person who invited you</span> for a test version, then come back here.</p>
   <p class="skip"><a href="#open" id="skip">Already have Cairn? Skip to step 2</a></p>
 </section>
@@ -52,6 +50,11 @@
 // Information → Apple ID) once Cairn has one; until then the button opens an
 // App Store search for Cairn.
 var APP_STORE_ID = "6828788737";
+// 1.1: App Store campaign tokens (App Store Connect → App Analytics → Campaigns).
+// One per page: "site-invite" here. PROVIDER_TOKEN is the developer's provider ID ("pt"),
+// from App Store Connect's campaign link generator; empty, only "ct" is sent.
+var CAMPAIGN = "site-invite";
+var PROVIDER_TOKEN = "";
 
 // Everything personal travels only in the # fragment, which browsers never
 // send to a server. Plain parsing (no URL or URLSearchParams), so Cairn's
@@ -106,7 +109,8 @@ function fill(inv) {
   document.getElementById("headline").textContent = headline(inv);
   document.title = headline(inv);
   if (APP_STORE_ID) {
-    document.getElementById("store-link").href = "https://apps.apple.com/gb/app/id" + APP_STORE_ID;
+    document.getElementById("store-link").href = "https://apps.apple.com/gb/app/id" + APP_STORE_ID
+      + "?ct=" + CAMPAIGN + (PROVIDER_TOKEN ? "&pt=" + PROVIDER_TOKEN : "");
   }
   // Every part is set both ways: a second invitation opened in the same tab
   // changes only the # and must replace the first one completely.

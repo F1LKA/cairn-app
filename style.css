@@ -1,3 +1,7 @@
+/* Decision 11a (14 Dec): the fonts come from this site, not Google (no third-party request). The same files as the app; SIL Open Font License in fonts/. */
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
 :root{--paper:#F6F2EA;--ink:#1C1B19;--rule:#D9D2C5;--quiet:#6B655C;--accent:#2F4A3D}
 @media (prefers-color-scheme:dark){:root{--paper:#191814;--ink:#EDE6D8;--rule:#34312A;--quiet:#A39C8E;--accent:#9FC2AE}}
 *{box-sizing:border-box}
