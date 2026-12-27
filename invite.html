@@ -29,7 +29,6 @@
 <section class="step" id="step1">
   <h2>Step 1 · Get Cairn</h2>
   <p id="store"><a class="button" id="store-link" href="https://apps.apple.com/gb/app/id6828788737?ct=site-invite">Get Cairn on the App Store</a></p>
-  <p id="testing" hidden>Cairn isn't on the App Store yet. <span id="ask">Ask the person who invited you</span> for a test version, then come back here.</p>
   <p class="skip"><a href="#open" id="skip">Already have Cairn? Skip to step 2</a></p>
 </section>
 
@@ -37,10 +36,11 @@
   <h2>Step 2 · Open your invitation</h2>
   <p id="open-ok"><a class="button" id="share-link" href="#">Open your invitation</a></p>
   <p class="note" id="open-note">Open this on the iPhone, iPad or Mac where Cairn is installed.</p>
+  <p class="note" id="testing" hidden>This invitation came from a test version of Cairn. If it doesn't open, <span id="ask">ask the person who invited you</span> to send a new one.</p>
   <p id="open-bad" hidden>This invitation link isn't complete. Ask <span id="bad-who">whoever invited you</span> to send it again.</p>
 </section>
 
-<p class="private" id="private">You'll see only what you're shared. It stays in your own iCloud. No account to create.</p>
+<p class="private" id="private">You'll see only what you're shared. It's kept in iCloud, not on a Cairn server. No account to create.</p>
 
 <footer><a href="./">Cairn support</a> · <a href="privacy.html">Privacy policy</a></footer>
 </main>
@@ -114,16 +114,15 @@ function fill(inv) {
   }
   // Every part is set both ways: a second invitation opened in the same tab
   // changes only the # and must replace the first one completely.
-  document.getElementById("store").hidden = inv.pre;
-  document.getElementById("testing").hidden = !inv.pre;
-  document.getElementById("ask").textContent = "Ask " + who;
+  document.getElementById("testing").hidden = !inv.pre || !inv.share;
+  document.getElementById("ask").textContent = "ask " + who;
   document.getElementById("share-link").href = inv.share || "#";
   document.getElementById("open-ok").hidden = !inv.share;
   document.getElementById("open-note").hidden = !inv.share;
   document.getElementById("open-bad").hidden = !!inv.share;
   document.getElementById("bad-who").textContent = who;
   document.getElementById("private").textContent =
-    "You'll see only what " + (inv.from ? inv.from + " shares" : "they share") + ". It stays in your own iCloud. No account to create.";
+    "You'll see only what " + (inv.from ? inv.from + " shares" : "they share") + ". It's kept in iCloud, not on a Cairn server. No account to create.";
 }
 
 if (typeof document !== "undefined") {
